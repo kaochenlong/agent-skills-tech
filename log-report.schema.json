@@ -1,0 +1,27 @@
+{
+  "type": "object",
+  "properties": {
+    "warning_count": { "type": "integer" },
+    "error_count": { "type": "integer" },
+    "first_error_line": { "type": ["integer", "null"] },
+    "first_error_at": { "type": ["string", "null"] },
+    "evidence": { "type": ["string", "null"] },
+    "category": {
+      "type": "string",
+      "enum": ["connection_timeout", "resource_exhaustion", "configuration_error", "unknown"]
+    },
+    "next_check": { "type": "string" },
+    "missing_data": { "type": "string" }
+  },
+  "required": [
+    "warning_count",
+    "error_count",
+    "first_error_line",
+    "first_error_at",
+    "evidence",
+    "category",
+    "next_check",
+    "missing_data"
+  ],
+  "additionalProperties": false
+}

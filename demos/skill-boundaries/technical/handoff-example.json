@@ -1,0 +1,10 @@
+{
+  "warning_count": 1,
+  "error_count": 2,
+  "first_error_line": 3,
+  "first_error_at": "2026-11-30T09:05:03+08:00",
+  "evidence": "order-db connection timed out",
+  "category": "connection_timeout",
+  "next_check": "查 09:05 至 09:12 的訂單資料庫連線池使用量與等待時間。",
+  "missing_data": "受影響筆數、同時段的連線池指標與根因。"
+}

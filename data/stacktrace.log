@@ -1,0 +1,6 @@
+2026-11-30T15:10:00+08:00 INFO settlement-batch started
+2026-11-30T15:10:07+08:00 ERROR settlement-batch failed to post ledger entries
+java.sql.SQLTransientConnectionException: order-db connection timed out
+	at com.example.settlement.LedgerDao.post(LedgerDao.java:88)
+	at com.example.settlement.BatchJob.run(BatchJob.java:42)
+2026-11-30T15:10:08+08:00 WARN settlement-batch retry scheduled in 60 seconds

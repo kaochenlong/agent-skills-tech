@@ -1,0 +1,47 @@
+diff --git a/config/application-prod.yml b/config/application-prod.yml
+index 3f2a1c0..8d9e4b1 100644
+--- a/config/application-prod.yml
++++ b/config/application-prod.yml
+@@ -12,6 +12,6 @@ server:
+ order-db:
+   url: ${ORDER_DB_URL}
+   pool:
+-    max-size: 20
+-    connection-timeout-ms: 3000
++    max-size: 30
++    connection-timeout-ms: 5000
+   read-only: false
+diff --git a/src/main/java/com/example/checkout/OrderQueryService.java b/src/main/java/com/example/checkout/OrderQueryService.java
+index 7c41d2e..b5a0f93 100644
+--- a/src/main/java/com/example/checkout/OrderQueryService.java
++++ b/src/main/java/com/example/checkout/OrderQueryService.java
+@@ -28,3 +28,8 @@ public class OrderQueryService {
+     public List<Order> findRecentOrders(String customerId) {
+-        return orderDao.findRecent(customerId, RECENT_LIMIT);
++        try {
++            return orderDao.findRecent(customerId, RECENT_LIMIT);
++        } catch (QueryTimeoutException firstFailure) {
++            log.warn("order query timed out, retrying once", firstFailure);
++            return orderDao.findRecent(customerId, RECENT_LIMIT);
++        }
+     }
+diff --git a/src/test/java/com/example/checkout/OrderQueryServiceTest.java b/src/test/java/com/example/checkout/OrderQueryServiceTest.java
+new file mode 100644
+index 0000000..4e1c2a7
+--- /dev/null
++++ b/src/test/java/com/example/checkout/OrderQueryServiceTest.java
+@@ -0,0 +1,14 @@
++package com.example.checkout;
++
++import static org.junit.jupiter.api.Assertions.assertEquals;
++
++import org.junit.jupiter.api.Test;
++
++class OrderQueryServiceTest {
++    @Test
++    void retriesOnceWhenQueryTimesOut() {
++        FakeOrderDao dao = FakeOrderDao.timingOutOnce();
++        new OrderQueryService(dao).findRecentOrders("C-1001");
++        assertEquals(2, dao.callCount());
++    }
++}
