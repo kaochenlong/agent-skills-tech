@@ -1,0 +1,20 @@
+{
+  "name": "skill-workshop",
+  "interface": {
+    "displayName": "Skill Workshop"
+  },
+  "plugins": [
+    {
+      "name": "workshop-change-request",
+      "source": {
+        "source": "local",
+        "path": "./plugins/workshop-change-request"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

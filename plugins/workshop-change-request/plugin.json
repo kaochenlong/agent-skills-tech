@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "workshop-change-request",
+  "version": "1.0.0",
+  "description": "課堂用的變更申請單草稿 skill"
+}
